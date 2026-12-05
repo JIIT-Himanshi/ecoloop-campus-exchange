@@ -74,5 +74,3 @@ Optional Render environment variables:
 The frontend variable is public by design; never put credentials or secrets in
 `VITE_*` variables. Keep database credentials and `JWT_SECRET` in Render's
 environment settings only.
-
-The planned design palette is Warm Cream (`#F6F3E9`), Forest Green (`#315C43`), Sage Green (`#A5B89B`), Earth Brown (`#A47B5B`), Charcoal (`#282D29`), and White (`#FFFFFF`). Planned typography is Poppins for headings and Inter for body text.
