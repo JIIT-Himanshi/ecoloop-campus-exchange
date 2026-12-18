@@ -3,8 +3,8 @@
 EcoLoop is a campus marketplace for students to list, discover, request, and
 exchange resources. It uses a React/Vite frontend and an Express/MongoDB API.
 
-## Live Link 
-ecoloop-campus-exchange.vercel.app
+## Live Demo
+https://ecoloop-campus-exchange.vercel.app/
 
 ## Project structure
 
