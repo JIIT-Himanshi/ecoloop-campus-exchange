@@ -1,78 +1,115 @@
-# EcoLoop - Smart Campus Resource Exchange Platform
+# EcoLoop - Campus Resource Exchange
 
-EcoLoop is a campus marketplace for students to list, discover, request, and
-exchange resources. It uses a React/Vite frontend and an Express/MongoDB API.
+EcoLoop is a full-stack campus marketplace that helps students buy, sell,
+share, or exchange useful items such as books, electronics, and stationery.
+The project promotes affordable resource sharing and reduces campus waste.
 
-## Project structure
+## Live Link
 
-- `client/` - React and Vite frontend
-- `server/` - Express backend with MongoDB and Cloudinary integrations
+[https://ecoloop-campus-exchange.vercel.app/](https://ecoloop-campus-exchange.vercel.app/)
 
-## Run locally
+## Key Features
 
-Configure the required server settings in `server/.env` without committing or
-sharing credentials. Start the backend and frontend in separate terminals:
+- Student registration and login
+- Create, view, edit, and delete listings
+- Search and filter available resources
+- Send resource requests
+- Maintain wishlist and view transactions
+- Receive notifications and earn eco points
+- Update profiles and submit reports
+- Admin dashboard for users, listings, and reports
+
+## System Overview
+
+```text
+React (Vercel) --> Express API (Render) --> MongoDB
+                                     |
+                                     --> Cloudinary Images
+```
+
+## Technologies Used
+
+- Frontend: React and Vite
+- Backend: Node.js and Express
+- Database: MongoDB and Mongoose
+- Authentication: JWT
+- Image Upload: Cloudinary
+- Deployment: Vercel and Render
+
+## Project Structure
+
+```text
+client/      # React frontend
+server/      # Express backend
+render.yaml  # Render configuration
+README.md
+```
+
+## Running the Project Locally
+
+### 1. Clone the project
+
+```powershell
+git clone https://github.com/JIIT-Himanshi/ecoloop-campus-exchange.git
+cd ecoloop-campus-exchange
+```
+
+### 2. Start the backend
 
 ```powershell
 cd server
+npm install
 npm start
 ```
 
+Create `server/.env` and add:
+
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+CLIENT_URL=http://localhost:5173
+```
+
+The backend runs at `http://localhost:5000`.
+
+### 3. Start the frontend
+
 ```powershell
 cd client
+npm install
 npm run dev
 ```
 
-The backend listens on port 5000 and the Vite frontend on port 5173 by default.
-The backend also supports `npm run dev` for development with automatic restarts.
+Create `client/.env.local` and add:
 
-For the frontend, copy `client/.env.example` to `client/.env.local` and set
-`VITE_API_URL` if the API is not running at `http://localhost:5000/api`.
+```env
+VITE_API_URL=http://localhost:5000/api
+```
 
-## Deploy
+The frontend runs at `http://localhost:5173`.
 
-The app is configured for a Render API and a Vercel frontend.
+## Deployment
 
-For the easiest setup, create the Vercel project first and note its assigned
-domain. Deploy the Render service with that domain as `CLIENT_URL`, then set the
-Render service URL as `VITE_API_URL` in Vercel and deploy the frontend.
+### Render Backend
 
-### Backend on Render
+1. Create a Render Blueprint using the GitHub repository.
+2. Set `MONGO_URI` to the MongoDB Atlas connection string.
+3. Set `CLIENT_URL` to `https://ecoloop-campus-exchange.vercel.app`.
+4. Deploy the backend and verify `/api/health`.
 
-1. Create a MongoDB database (for example, on MongoDB Atlas) and make sure its
-   network access rules allow connections from Render.
-2. In Render, create a Blueprint from this repository using the root
-   `render.yaml`.
-3. Set the Blueprint's `MONGO_URI` to the database connection string and
-   `CLIENT_URL` to the Vercel frontend origin, such as
-   `https://ecoloop.vercel.app` (no trailing slash). Render generates
-   `JWT_SECRET` automatically.
-4. Once deployed, confirm the service health check at `/api/health` succeeds.
+### Vercel Frontend
 
-`CLIENT_URL` accepts a comma-separated list of exact browser origins if you
-also need to allow a custom domain. Do not use a trailing slash.
+1. Import the repository into Vercel.
+2. Set the root directory to `client`.
+3. Add `VITE_API_URL` as `https://your-render-service.onrender.com/api`.
+4. Deploy the frontend.
 
-Optional Render environment variables:
+## Testing
 
-- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and
-  `CLOUDINARY_API_SECRET` enable Cloudinary image uploads.
-- `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_STUDENT_ID`, and `ADMIN_PASSWORD`
-  create the initial admin account when all four are set. Remove or unset
-  these after the account has been created.
+```powershell
+cd server
+npm test
 
-### Frontend on Vercel
-
-1. Import the repository into Vercel and set the project **Root Directory** to
-   `client`. Vercel uses `client/vercel.json` to serve client-side routes.
-2. Add the environment variable `VITE_API_URL` with the full Render API URL,
-   for example `https://ecoloop-api.onrender.com/api`.
-3. Deploy or redeploy the project after setting the variable. Vite embeds this
-   value at build time, so changing it requires a new deployment.
-4. If the Vercel domain changes, update Render's `CLIENT_URL` and redeploy the
-   Render service.
-
-The frontend variable is public by design; never put credentials or secrets in
-`VITE_*` variables. Keep database credentials and `JWT_SECRET` in Render's
-environment settings only.
-
-The planned design palette is Warm Cream (`#F6F3E9`), Forest Green (`#315C43`), Sage Green (`#A5B89B`), Earth Brown (`#A47B5B`), Charcoal (`#282D29`), and White (`#FFFFFF`). Planned typography is Poppins for headings and Inter for body text.
+cd client
+npm run build
+```
